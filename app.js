@@ -30,7 +30,7 @@
     t = setTimeout(() => { query = e.target.value.trim(); render(); }, 120);
   });
 
-  const haystack = (d) => [d.title, d.category, d.where, d.deadline, d.how, d.sign, ...(d.tags || []), ...(d.steps || []), ...(d.cautions || []), ...(d.files || []).map((f) => f.name)].join(" ").toLowerCase();
+  const haystack = (d) => [d.title, d.category, d.note, ...(d.tags || []), ...(d.steps || []), ...(d.files || []).map((f) => f.name)].join(" ").toLowerCase();
 
   const terms = () => query.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -46,31 +46,27 @@
   const dl = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
   function card(d) {
-    const info = [["제출처", d.where], ["마감", d.deadline], ["제출 방식", d.how], ["서명·결재", d.sign]]
-      .filter(([, v]) => v)
-      .map(([k, v]) => `<dt>${k}</dt><dd>${hl(v)}</dd>`).join("");
-    const steps = (d.steps || []).length ? `<h3>절차</h3><ol>${d.steps.map((s) => `<li>${hl(s)}</li>`).join("")}</ol>` : "";
-    const cautions = (d.cautions || []).length ? `<h3>주의사항</h3><ul class="cautions">${d.cautions.map((s) => `<li>${hl(s)}</li>`).join("")}</ul>` : "";
+    const steps = (d.steps || []).length ? `<h3>절차</h3><ol class="steps">${d.steps.map((s) => `<li>${hl(s)}</li>`).join("")}</ol>` : "";
     const files = (d.files || []).length
-      ? `<h3>양식 다운로드</h3><div class="files">${d.files.map((f) => `<a href="${esc(f.path)}" download>${dl}${esc(f.name)}</a>`).join("")}</div>`
+      ? `<h3>첨부파일</h3><div class="files">${d.files.map((f) => `<a href="${esc(f.path)}" download>${dl}${esc(f.name)}</a>`).join("")}</div>`
       : "";
+    const note = d.note ? `<h3>참고</h3><p class="note">${hl(d.note)}</p>` : "";
     return `
       <details class="card" id="${esc(d.id)}">
         <summary>
           <div class="row1">
             <span class="title">${hl(d.title)}</span>
-            <span class="badge">${esc(d.category)}</span>
+            ${d.category ? `<span class="badge">${esc(d.category)}</span>` : ""}
             ${d.example ? '<span class="badge ex">예시</span>' : ""}
           </div>
           <div class="meta">
-            ${d.where ? `<span>📍 ${hl(d.where)}</span>` : ""}
-            ${d.deadline ? `<span>⏰ ${hl(d.deadline)}</span>` : ""}
+            ${(d.steps || []).length ? `<span>절차 ${d.steps.length}단계</span>` : ""}
+            ${(d.files || []).length ? `<span>첨부 ${d.files.length}개</span>` : ""}
           </div>
-          <div class="tags">${(d.tags || []).map((x) => `<span>#${hl(x)}</span>`).join("")}</div>
+          ${(d.tags || []).length ? `<div class="tags">${d.tags.map((x) => `<span>#${hl(x)}</span>`).join("")}</div>` : ""}
         </summary>
         <div class="body">
-          <dl class="info">${info}</dl>
-          ${steps}${cautions}${files}
+          ${steps}${files}${note}
           <div class="actions">
             <span>${d.updated ? "수정 " + esc(d.updated) : ""}</span>
             <button class="copy" type="button" data-id="${esc(d.id)}">이 서류 링크 복사</button>

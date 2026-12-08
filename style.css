@@ -119,3 +119,10 @@ mark { background: #ffe58a; color: inherit; border-radius: 3px; padding: 0 1px; 
   dl.info { grid-template-columns: 80px 1fr; }
   .card { scroll-margin-top: 210px; }
 }
+
+/* 절차 */
+.body h3:first-child { margin-top: 0; }
+ol.steps { padding-left: 22px; }
+ol.steps li { margin: 8px 0; padding-left: 4px; }
+ol.steps li::marker { font-weight: 700; color: var(--accent); }
+.note { margin: 0; font-size: .93rem; color: var(--muted); }
