@@ -33,7 +33,6 @@ const DOCS = [
     ],
     files: [
       { name: "학위논문제출인정서", path: "files/thesis_cert_form.hwp" },
-      { name: "어학시험 성적표", path: "files/language_score.pdf" },
     ],
     note: "",
     updated: "2026-12-09",
