@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>조교 서류 안내</title>
+  <meta name="description" content="서류별 제출처, 마감, 필요 서류, 양식 다운로드">
+  <!-- 텔레그램 링크 미리보기 -->
+  <meta property="og:title" content="조교 서류 안내">
+  <meta property="og:description" content="서류별 제출처, 마감, 필요 서류, 양식 다운로드를 한곳에서">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1 id="site-title">조교 서류 안내</h1>
+      <p id="site-sub" class="sub"></p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="예: 인건비, 학위, 서명" autocomplete="off" aria-label="서류 검색">
+      </div>
+      <nav id="cats" class="cats" aria-label="카테고리"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="count" class="count"></p>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden>검색 결과가 없어요. 다른 단어로 찾아보세요.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <span id="updated"></span>
+    <span id="contact"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
