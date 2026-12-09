@@ -34,7 +34,7 @@ const DOCS = [
       "대학원교육지원팀에 제출한다.",
     ],
     files: [
-      { name: "학위논문제출인정서", path: "files/thesis_cert_form.hwp.hwp", saveAs: "학위논문제출인정서(어학시험).hwp" },
+      { name: "학위논문제출인정서", path: "thesis_cert_form.hwp.hwp", saveAs: "학위논문제출인정서(어학시험).hwp" },
     ],
     note: "",
     updated: "2026-12-09",
