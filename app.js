@@ -48,7 +48,11 @@
   function card(d) {
     const steps = (d.steps || []).length ? `<h3>절차</h3><ol class="steps">${d.steps.map((s) => `<li>${hl(s)}</li>`).join("")}</ol>` : "";
     const files = (d.files || []).length
-      ? `<h3>첨부파일</h3><div class="files">${d.files.map((f) => `<a href="${esc(f.path)}" download>${dl}${esc(f.name)}</a>`).join("")}</div>`
+      ? `<h3>첨부파일</h3><div class="files">${d.files.map((f) => {
+          const ext = (f.path.match(/\.[^./]+$/) || [""])[0];
+          const saveAs = f.saveAs || (f.name + ext);
+          return `<a href="${esc(f.path)}" download="${esc(saveAs)}">${dl}${esc(f.name)}</a>`;
+        }).join("")}</div>`
       : "";
     const note = d.note ? `<h3>참고</h3><p class="note">${hl(d.note)}</p>` : "";
     return `
