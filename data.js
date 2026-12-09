@@ -32,7 +32,7 @@ const DOCS = [
       "대학원교육지원팀(302관 2층)에 성적표와 함께 제출한다.",
     ],
     files: [
-      { name: "학위논문제출인정서", path: "files/thesis_cert_form.hwp" },
+      { name: "학위논문제출인정서", path: "files/thesis_cert_form.hwp.hwp" },
     ],
     note: "",
     updated: "2026-12-09",
