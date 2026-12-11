@@ -30,7 +30,7 @@
     t = setTimeout(() => { query = e.target.value.trim(); render(); }, 120);
   });
 
-  const haystack = (d) => [d.title, d.category, d.note, ...(d.tags || []), ...(d.steps || []), ...(d.files || []).map((f) => f.name)].join(" ").toLowerCase();
+  const haystack = (d) => [d.title, d.category, d.desc, d.note, ...(d.tags || []), ...(d.steps || []), ...(d.files || []).map((f) => f.name)].join(" ").toLowerCase();
 
   const terms = () => query.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -46,7 +46,7 @@
   const dl = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
   function card(d) {
-    const steps = (d.steps || []).length ? `<h3>절차</h3><ol class="steps">${d.steps.map((s) => `<li>${hl(s)}</li>`).join("")}</ol>` : "";
+    const steps = (d.steps || []).length ? `<h3>${esc(d.stepsTitle || "절차")}</h3><ol class="steps">${d.steps.map((s) => { const [main, ...sub] = String(s).split("\n"); return `<li>${hl(main)}${sub.map((x) => `<span class="sub">${hl(x)}</span>`).join("")}</li>`; }).join("")}</ol>` : "";
     const files = (d.files || []).length
       ? `<h3>첨부파일</h3><div class="files">${d.files.map((f) => {
           const ext = (f.path.match(/\.[^./]+$/) || [""])[0];
@@ -54,6 +54,7 @@
           return `<a href="${esc(f.path)}" download="${esc(saveAs)}">${dl}${esc(f.name)}</a>`;
         }).join("")}</div>`
       : "";
+    const desc = d.desc ? `<p class="desc">${hl(d.desc)}</p>` : "";
     const note = d.note ? `<h3>참고</h3><p class="note">${hl(d.note)}</p>` : "";
     return `
       <details class="card" id="${esc(d.id)}">
@@ -70,7 +71,7 @@
           ${(d.tags || []).length ? `<div class="tags">${d.tags.map((x) => `<span>#${hl(x)}</span>`).join("")}</div>` : ""}
         </summary>
         <div class="body">
-          ${steps}${files}${note}
+          ${desc}${steps}${files}${note}
           <div class="actions">
             <span>${d.updated ? "수정 " + esc(d.updated) : ""}</span>
             <button class="copy" type="button" data-id="${esc(d.id)}">이 서류 링크 복사</button>

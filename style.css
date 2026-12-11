@@ -126,3 +126,11 @@ ol.steps { padding-left: 22px; }
 ol.steps li { margin: 8px 0; padding-left: 4px; }
 ol.steps li::marker { font-weight: 700; color: var(--accent); }
 .note { margin: 0; font-size: .93rem; color: var(--muted); }
+
+/* 설명 (절차 위) */
+.desc {
+  margin: 0 0 16px; padding: 12px 14px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line);
+  font-size: .93rem; white-space: pre-line;
+}
+ol.steps li .sub { display: block; font-size: .85rem; color: var(--muted); margin-top: 2px; }
